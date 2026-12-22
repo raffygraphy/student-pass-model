@@ -1,0 +1,15 @@
+# The environment "mlflow run" builds. Same versions as requirements.txt,
+# so everyone who downloads the project trains with the same packages.
+name: student-pass-model
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - numpy==2.2.6
+      - pandas==2.3.3
+      - scikit-learn==1.7.2
+      - joblib==1.6.0
+      - mlflow==3.19.0
+      - pytest

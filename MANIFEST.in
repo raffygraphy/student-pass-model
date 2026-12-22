@@ -1,0 +1,12 @@
+# Project-level files
+include README.md
+include requirements.txt
+
+# Package data (non-.py files inside student_model/)
+include student_model/VERSION
+recursive-include student_model/datasets *.csv
+recursive-include student_model/trained_models *.pkl
+
+# Keep junk out of the build
+recursive-exclude * __pycache__
+recursive-exclude * *.py[co]

@@ -1,0 +1,22 @@
+# Recipe that tells "mlflow run" which environment to build and which command to run.
+# This file must be called exactly MLproject, with no extension.
+name: student-pass-model
+
+conda_env: conda.yaml
+
+entry_points:
+  # mlflow run . -P model=forest
+  main:
+    parameters:
+      model: {type: string, default: logistic}   # logistic, tree or forest
+      C: {type: float, default: 1.0}             # only used by logistic
+      test_size: {type: float, default: 0.2}
+    command: "python student_model/training_pipeline.py --model {model} --c {C} --test-size {test_size}"
+
+  # mlflow run . -e compare
+  compare:
+    command: "python student_model/compare_models.py"
+
+  # mlflow run . -e test      (trains first, because the tests need a saved model)
+  test:
+    command: "python student_model/training_pipeline.py --no-mlflow && python -m pytest -v"
